@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Fridge Rescue — Shared Kitchen</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🥗</span>
+        <div>
+          <h1>Fridge Rescue</h1>
+          <p class="subtitle" id="summaryText">Shared kitchen tracker</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="refreshBtn" class="icon-btn" title="Sync kitchen list" aria-label="Sync kitchen list">
+          ↻
+        </button>
+        <a href="/api/items/export" download="fridge-rescue-items.csv" class="export-btn">
+          Export CSV
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-action">
+      <button type="button" id="cookBtn" class="cook-btn">
+        <span class="cook-btn-icon" aria-hidden="true">🍳</span>
+        <span class="cook-btn-text">What should we cook?</span>
+      </button>
+      <p class="cook-hint">Uses up to 5 items closest to expiring</p>
+    </section>
+
+    <section id="recipePanel" class="recipe-panel hidden" aria-live="polite"></section>
+
+    <section class="filters" aria-label="Filter by storage place">
+      <button type="button" class="chip active" data-filter="all">All</button>
+      <button type="button" class="chip" data-filter="fridge">❄️ Fridge</button>
+      <button type="button" class="chip" data-filter="freezer">🧊 Freezer</button>
+      <button type="button" class="chip" data-filter="pantry">🥫 Pantry</button>
+    </section>
+
+    <section id="listSection" aria-live="polite">
+      <div id="itemsList" class="items-list"></div>
+    </section>
+  </main>
+
+  <button type="button" id="addItemFab" class="fab" aria-label="Add item">
+    + Add Item
+  </button>
+
+  <div id="itemModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add Item</h2>
+        <button type="button" id="closeModalBtn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <form id="itemForm" novalidate>
+        <input type="hidden" id="itemIdInput" />
+
+        <label class="field">
+          <span>Item Name</span>
+          <input type="text" id="nameInput" required maxlength="80" placeholder="e.g. Baby Spinach" autocomplete="off" />
+        </label>
+
+        <label class="field">
+          <span>Quantity</span>
+          <input type="text" id="quantityInput" required maxlength="50" placeholder="e.g. 1 bag, 250g, 4 slices" autocomplete="off" />
+        </label>
+
+        <div class="field">
+          <span>Storage Place</span>
+          <div class="place-picker" role="radiogroup" aria-label="Storage place">
+            <label class="place-option">
+              <input type="radio" name="storage_place" value="fridge" checked />
+              <span>❄️ Fridge</span>
+            </label>
+            <label class="place-option">
+              <input type="radio" name="storage_place" value="freezer" />
+              <span>🧊 Freezer</span>
+            </label>
+            <label class="place-option">
+              <input type="radio" name="storage_place" value="pantry" />
+              <span>🥫 Pantry</span>
+            </label>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Expiry Date</span>
+          <input type="date" id="expiryInput" required />
+        </label>
+
+        <p id="formError" class="form-error hidden"></p>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelModalBtn" class="btn-secondary">Cancel</button>
+          <button type="submit" id="saveItemBtn" class="btn-primary">Save Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
